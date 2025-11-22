@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FiveM Loadingscreen</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="video-background">
+        <iframe
+            src="https://www.youtube.com/embed/p1pjHttlBpU?controls=0&showinfo=0&rel=0&autoplay=1&loop=1&playlist=p1pjHttlBpU&mute=1"
+            frameborder="0"
+            allowfullscreen
+        ></iframe>
+    </div>
+
+    <div class="content">
+        <img src="assets/logo.png" alt="Logo" class="logo">
+    </div>
+
+    <div class="audio-player">
+        <audio id="background-music" loop controls>
+            <source src="assets/music.mp3" type="audio/mpeg">
+            ERROR: Music could not be loaded.
+        </audio>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var audio = document.getElementById('background-music');
+            audio.volume = 0.2;
+            audio.play();
+
+            document.addEventListener('keyup', function(e) {
+                if (e.key === 'ArrowUp') { // ArrowUP
+                    audio.volume = Math.min(audio.volume + 0.025, 1);
+                } else if (e.key === 'ArrowDown') { // ArrowDOWN
+                    audio.volume = Math.max(audio.volume - 0.025, 0);
+                }
+            });
+
+            document.addEventListener('keydown', function(event) {
+                if (event.code === 'Space') {
+                    audio.muted = !audio.muted;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
